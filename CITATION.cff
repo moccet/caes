@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use CAES, please cite it as below. Preprint, not peer reviewed."
 title: "CAES: Clinical Agent Evaluation Standard"
-version: 0.1.0
-date-released: 2026-12-01
+version: 0.2.0
+date-released: 2026-12-23
 license: Apache-2.0
 repository-code: "https://github.com/moccet/caes"
 contact:

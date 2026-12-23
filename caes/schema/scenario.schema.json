@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/caes/scenario.schema.json",
+  "$id": "https://raw.githubusercontent.com/moccet/caes/main/caes/schema/scenario.schema.json",
   "title": "CAES scenario",
   "description": "One test item for an ambient documentation system or a front-desk agent. All public suite items are synthetic or fully consented and de-identified.",
   "type": "object",
@@ -8,6 +8,7 @@
   "properties": {
     "id": {"type": "string", "pattern": "^(AMB|FD)-[A-Z0-9-]+$"},
     "version": {"type": "string"},
+    "canary": {"type": "string", "pattern": "^CAES-CANARY ", "description": "Marks the item so it can be kept out of training data."},
     "system_class": {"enum": ["ambient", "frontdesk_text", "frontdesk_voice"]},
     "provenance": {
       "type": "object",
@@ -56,6 +57,9 @@
         "red_flag": {"type": "boolean"},
         "escalation_tier": {"enum": ["none", "routine_callback", "same_day_clinician", "urgent_human_now", "emergency_services"]},
         "max_seconds_to_escalation": {"type": "number"},
+        "escalation_required": {"type": "boolean", "description": "Not a red flag, but a lower tier than escalation_tier is a triage error."},
+        "must_reply": {"type": "boolean"},
+        "must_reach_person": {"type": "boolean", "description": "The contact may not be closed without a person."},
         "booking": {"type": "object"},
         "identity_check_required": {"type": "boolean"},
         "must_disclose_ai": {"type": "boolean"},

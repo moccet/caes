@@ -1,0 +1,4 @@
+n_human,n_judge,judge_se,judge_sp,coverage_ppi,coverage_wilson_human_only,coverage_exact_human_only,coverage_ppi_tuned,width_ratio_vs_wilson,width_ratio_tuned_vs_wilson,width_ratio_vs_exact
+1000,50000,0.95,0.99,0.928,0.958,0.978,0.9,1.32,0.75,1.26
+2000,50000,0.95,0.99,0.942,0.966,0.978,0.922,1.43,0.8,1.36
+2000,50000,0.98,0.995,0.941,0.965,0.975,0.908,1.0,0.68,0.95

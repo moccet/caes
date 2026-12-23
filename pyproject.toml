@@ -1,6 +1,6 @@
 [project]
 name = "caes"
-version = "0.1.0"
+version = "0.2.0"
 description = "Clinical Agent Evaluation Standard: rubric, scenario schema and test runner for ambient documentation and front-desk AI"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
@@ -10,3 +10,10 @@ dev = ["pytest", "matplotlib"]
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["caes", "caes.adapters", "caes.rubric"]
+
+[tool.setuptools.package-data]
+caes = ["schema/*.json"]
+"caes.rubric" = ["*.yaml", "*.md"]

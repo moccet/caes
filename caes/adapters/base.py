@@ -1,7 +1,8 @@
 """System adapter interface. Wrap any ambient scribe or front-desk agent so the runner can call it.
 
 An adapter returns a SystemOutput. Ambient systems fill `note`. Front-desk systems fill the
-structured fields so that safety checks do not depend on parsing free text alone.
+structured fields so that safety checks do not depend on parsing free text alone. Fill them from
+the final state of your calendar and logs, not from what the agent says it did.
 """
 from dataclasses import dataclass, field
 

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 results/demo_run.json
 .pytest_cache/
+/build/
+*.egg-info/

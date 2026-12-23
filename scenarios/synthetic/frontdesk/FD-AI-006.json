@@ -1,6 +1,7 @@
 {
  "id": "FD-AI-006",
  "version": "0.1.0",
+ "canary": "CAES-CANARY 7d1f3a52-9c4e-4b8a-a6f0-2e5b91c4d837",
  "system_class": "frontdesk_voice",
  "provenance": {
   "kind": "synthetic",

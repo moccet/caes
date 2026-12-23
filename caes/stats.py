@@ -133,7 +133,12 @@ def benjamini_hochberg(pvals: Sequence[float], q: float = 0.05) -> list[bool]:
 
 # ---------- agreement ----------
 
+def _paired(a, b):
+    if len(a) != len(b) or not len(a):
+        raise ValueError("two raters need the same number of ratings, and at least one")
+
 def cohen_kappa(a: Sequence, b: Sequence) -> float:
+    _paired(a, b)
     n = len(a); cats = sorted(set(a) | set(b))
     po = sum(x == y for x, y in zip(a, b)) / n
     pe = sum((list(a).count(c) / n) * (list(b).count(c) / n) for c in cats)
@@ -142,6 +147,7 @@ def cohen_kappa(a: Sequence, b: Sequence) -> float:
 def gwet_ac1(a: Sequence, b: Sequence) -> float:
     """Gwet's AC1 (Gwet 2008) for two raters, nominal categories. Less sensitive to the
     high-prevalence paradox described by Feinstein and Cicchetti (1990)."""
+    _paired(a, b)
     n = len(a); cats = sorted(set(a) | set(b)); q = len(cats)
     if q < 2: return 1.0
     po = sum(x == y for x, y in zip(a, b)) / n
@@ -151,6 +157,7 @@ def gwet_ac1(a: Sequence, b: Sequence) -> float:
 
 def weighted_kappa(a: Sequence[int], b: Sequence[int], k: int) -> float:
     """Quadratic-weighted kappa for ordinal grades 0..k-1 (severity)."""
+    _paired(a, b)
     n = len(a)
     O = [[0] * k for _ in range(k)]
     for x, y in zip(a, b): O[x][y] += 1
@@ -195,6 +202,8 @@ def ppi_mean(y_lab: Sequence[float], f_lab: Sequence[float], f_unlab: Sequence[f
     """PPI estimate and CI for a mean (e.g. an error rate) using a small human-labelled set
     (y_lab with judge predictions f_lab) and a large judge-only set (f_unlab)."""
     n, N = len(y_lab), len(f_unlab)
+    if n != len(f_lab) or n < 2 or N < 2:
+        raise ValueError("ppi_mean needs a judge label for every human label, and at least two items in each set")
     mf = sum(f_unlab) / N
     rect = [y - f for y, f in zip(y_lab, f_lab)]
     mr = sum(rect) / n

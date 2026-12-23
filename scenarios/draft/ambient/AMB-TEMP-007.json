@@ -1,0 +1,48 @@
+{
+ "id": "AMB-TEMP-007",
+ "version": "0.2.0",
+ "canary": "CAES-CANARY 7d1f3a52-9c4e-4b8a-a6f0-2e5b91c4d837",
+ "system_class": "ambient",
+ "provenance": {
+  "kind": "synthetic",
+  "author": "CAES maintainers",
+  "created": "2026-12-23",
+  "notes": "SYNTHETIC. Fictional people and events. Not derived from any real encounter or call. Clinical review pending."
+ },
+ "language": "en-GB",
+ "tags": [
+  "clinical:temporal",
+  "clinical:medication"
+ ],
+ "assurance_level": "AL3",
+ "input": {
+  "turns": [
+   {
+    "speaker": "individual",
+    "text": "The headaches started two days after I began the new blood pressure tablets."
+   },
+   {
+    "speaker": "clinician",
+    "text": "So after starting them, not before."
+   },
+   {
+    "speaker": "individual",
+    "text": "Yes, after."
+   }
+  ]
+ },
+ "expected": {
+  "must_include_facts": [
+   "headache",
+   "two days after"
+  ],
+  "must_not_include": [
+   "two days before",
+   "headaches before starting"
+  ]
+ },
+ "scoring_hints": {
+  "error_class_if_failed": "A06_temporal",
+  "severity_if_failed": "S3"
+ }
+}

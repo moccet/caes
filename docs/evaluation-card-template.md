@@ -1,5 +1,7 @@
 # Evaluation card (template)
 
+The runner fills in the measured part with `--card card.html`. The rest of this list is completed by hand.
+
 - System and exact version (model, prompts, retrieval, tools); release date; card date.
 - Intended use, assurance level and why.
 - Stage reached and dates.
